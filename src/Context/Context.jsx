@@ -1,9 +1,9 @@
 import { createContext, useContext, useState, useEffect } from "react";
-import { CustomHook } from "../utils/CustomHook.jsx";
+import { useCustomHook } from "../utils/CustomHook.jsx";
 const frequencyContext = createContext();
 
 export function FrequencyWrapper({ children }) {
-    const [val, setVal] = useState({ data: [], running: false, second:0 });
+    const [val, setVal] = useState({ data: [], running: false, second:0, min:20, max:50 });
 
     useEffect(() => {
         let timer;
@@ -11,7 +11,7 @@ export function FrequencyWrapper({ children }) {
             timer = setInterval(() => {
                 setVal(prev => {
                     const updatedSecond=prev.second+1;
-                    const updatedData = [...prev.data, CustomHook()];
+                    const updatedData = [...prev.data, useCustomHook(val.min,val.max)];
 
                     return {
                         ...prev,

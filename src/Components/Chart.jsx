@@ -27,8 +27,8 @@ function Chart() {
     responsive: true,
     scales: {
       y: {
-        min: 10,
-        max: 20,
+        min: val.min,
+        max: val.max,
         ticks: {
           stepSize: 1,
         },
@@ -47,7 +47,7 @@ function Chart() {
   };
 
   return (
-    <div className="w-75 m-auto mt-5">
+    <div className="w-75 m-auto ">
       <Line data={chartData} options={options} />
     </div>
   );

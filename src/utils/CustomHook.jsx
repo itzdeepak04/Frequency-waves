@@ -1,4 +1,4 @@
- export function CustomHook() {
-        let data = Math.trunc(Math.random() *(20-10+1))+10;
+ export function useCustomHook(min,max) {
+        let data = Math.trunc(Math.random() *(max-min+1))+min;
         return data;
     }
